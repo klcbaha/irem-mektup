@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+/* kalpler */
+.heart{
+    position:absolute;
+    color:rgba(255,0,100,0.4);
+    animation:float linear forwards;
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-120px); opacity:0;}
+}
+
+.container{
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* ZARF */
+.envelope{
+    width:300px;
+    height:200px;
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+/* ALT */
+.base{
+    position:absolute;
+    inset:0;
+    background:#ffd6e2;
+    z-index:1;
+}
+
+/* KAPAK */
+.flap{
+    position:absolute;
+    inset:0;
+    background:#ff6b98;
+    clip-path:polygon(0 0,50% 60%,100% 0);
+    transform-origin:top;
+    transition:0.8s ease;
+    z-index:3;
+}
+
+/* KAĞIT (FIX BURASI) */
+.paper-wrap{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:2;
+}
+
+.letter{
+    position:absolute;
+    width:86%;
+    height:150px;
+    left:7%;
+    top:0;
+
+    background:white;
+    border-radius:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    font-size:22px;
+    font-weight:bold;
+    color:#ff3f7a;
+
+    transform:translateY(160px); /* kapalıyken içeride */
+    transition:0.9s ease;
+}
+
+/* AÇILMA */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translateY(-20px); /* yukarı çıkar */
+}
+
+/* BUTON */
+.text{
+    margin-top:20px;
+    color:#ff4f81;
+    font-weight:bold;
+    font-size:20px;
+    cursor:pointer;
+    user-select:none;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(10+Math.random()*20)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,250);
+</script>
+
+<div class="container">
+
+<div class="envelope" id="env">
+
+    <div class="paper-wrap">
+        <div class="letter">
+            Seni seviyorum bitanem ❤️
+        </div>
+    </div>
+
+    <div class="base"></div>
+    <div class="flap"></div>
+
+</div>
+
+<div class="text" id="btn">İrem Hanım için 💌</div>
+
+</div>
+
+<script>
+document.getElementById("btn").addEventListener("click", () => {
+    document.getElementById("env").classList.toggle("open");
+});
+</script>
+
+</body>
+</html>
